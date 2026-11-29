@@ -6,13 +6,62 @@ import { site } from '../lib/site'
 
 import '../styles.css'
 
-const siteName = site.name
-const siteDescription = site.description
+const siteUrl = 'https://aureviainteriorsbd.com'
+const logoUrl = `${siteUrl}/img/aurevia-logo.png`
+
+const structuredData = {
+  '@context': 'https://schema.org',
+  '@type': 'ProfessionalService',
+  '@id': `${siteUrl}/#business`,
+  name: 'AUREVIA INTERIORS',
+  url: `${siteUrl}/`,
+  logo: logoUrl,
+  image: logoUrl,
+  description: site.description,
+  telephone: '+8801986894752',
+  email: 'Aureviainterior@gmail.com',
+  address: {
+    '@type': 'PostalAddress',
+    streetAddress:
+      '3, D.I.T. Avenue, Hoque Chamber, 2nd Floor, Motijheel',
+    addressLocality: 'Dhaka',
+    addressRegion: 'Dhaka Division',
+    postalCode: '1000',
+    addressCountry: 'BD',
+  },
+  areaServed: [
+    {
+      '@type': 'City',
+      name: 'Dhaka',
+    },
+    {
+      '@type': 'Country',
+      name: 'Bangladesh',
+    },
+  ],
+  knowsAbout: [
+    'Residential Interior Design',
+    'Living Room Interior Design',
+    'Bedroom Interior Design',
+    'Kitchen Interior Design',
+    'Wardrobe Design',
+    'False Ceiling Design',
+    'TV Unit and Wall Paneling',
+    'Turnkey Interior Solutions',
+    'Restaurant Decoration',
+    'Showroom and Cafe Decoration',
+    'Commercial Interior Design',
+  ],
+}
 
 export const Route = createRootRoute({
   notFoundComponent: NotFoundPage,
   head: () => ({
     links: [
+      {
+        rel: 'canonical',
+        href: `${siteUrl}/`,
+      },
       { rel: 'icon', type: 'image/png', href: '/img/aurevia-logo.png' },
       { rel: 'preconnect', href: 'https://fonts.googleapis.com' },
       {
@@ -26,35 +75,47 @@ export const Route = createRootRoute({
       },
     ],
     meta: [
-      {
-        charSet: 'utf-8',
-      },
+      { charSet: 'utf-8' },
       {
         name: 'viewport',
         content: 'width=device-width, initial-scale=1',
       },
-      {
-        title: siteName,
-      },
+      { title: site.name },
       {
         name: 'description',
-        content: siteDescription,
+        content: site.description,
       },
       {
         property: 'og:title',
-        content: siteName,
+        content: site.name,
       },
       {
         property: 'og:description',
-        content: siteDescription,
+        content: site.description,
       },
       {
         property: 'og:type',
         content: 'website',
       },
       {
+        property: 'og:url',
+        content: `${siteUrl}/`,
+      },
+      {
+        property: 'og:image',
+        content: logoUrl,
+      },
+      {
+        property: 'og:locale',
+        content: 'en_BD',
+      },
+      {
         name: 'twitter:card',
         content: 'summary_large_image',
+      },
+      {
+        name: 'twitter:image',
+        content: logoUrl,
       },
     ],
   }),
@@ -66,6 +127,12 @@ function RootDocument({ children }: { children: React.ReactNode }) {
     <html lang="en">
       <head>
         <HeadContent />
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{
+            __html: JSON.stringify(structuredData).replace(/</g, '\\u003c'),
+          }}
+        />
       </head>
       <body>
         <a href="#main-content" className="skip-link">
