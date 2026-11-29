@@ -23,7 +23,7 @@ const structuredData = {
   address: {
     '@type': 'PostalAddress',
     streetAddress:
-      '3, D.I.T. Avenue, Hoque Chamber, 2nd Floor, Motijheel',
+      '3, D.I.T. Avenue, Haque Chamber, 2nd Floor, Motijheel',
     addressLocality: 'Dhaka',
     addressRegion: 'Dhaka Division',
     postalCode: '1000',

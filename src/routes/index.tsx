@@ -17,7 +17,7 @@ import { site, pageMeta } from '../lib/site'
 
 export const Route = createFileRoute('/')({
   component: PortfolioHome,
-  head: () => pageMeta('Design Beyond Imagination', site.description),
+  head: () => pageMeta('Interior Design Company in Dhaka, Bangladesh', site.description),
 })
 
 const process = [
@@ -342,14 +342,14 @@ function PortfolioHome() {
                 <div>
                   <p className="contact-label">VISIT OUR OFFICE</p>
                   <address>
-                    3, D.I.T Avenue, Hoque Chamber,
+                    3, D.I.T Avenue, Haque Chamber,
                     <br />
                     2nd Floor, Motijheel, Dhaka-1000,
                     <br />
                     Bangladesh.
                   </address>
                   <a
-                    href="https://www.google.com/maps/search/?api=1&query=3%20D.I.T%20Avenue%20Hoque%20Chamber%20Motijheel%20Dhaka%201000%20Bangladesh"
+                    href="https://www.google.com/maps/search/?api=1&query=3%20D.I.T%20Avenue%20Haque%20Chamber%20Motijheel%20Dhaka%201000%20Bangladesh"
                     target="_blank"
                     rel="noopener noreferrer"
                     className="text-link small-text-link"
