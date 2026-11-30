@@ -2,12 +2,12 @@ import { useEffect, useState } from 'react'
 import { ArrowUpRight, Menu, X } from 'lucide-react'
 
 const links = [
-  ['home', 'Home'],
-  ['about', 'About Us'],
-  ['services', 'Services'],
-  ['portfolio', 'Portfolio'],
-  ['process', 'Our Process'],
-  ['contact', 'Contact'],
+  ['/#home', 'home', 'Home'],
+  ['/about', 'about', 'About Us'],
+  ['/services', 'services', 'Services'],
+  ['/portfolio', 'portfolio', 'Portfolio'],
+  ['/#process', 'process', 'Our Process'],
+  ['/contact', 'contact', 'Contact'],
 ] as const
 
 export function SiteHeader() {
@@ -15,6 +15,9 @@ export function SiteHeader() {
   const [active, setActive] = useState('home')
 
   useEffect(() => {
+    const currentPath = window.location.pathname
+    if (currentPath !== '/') setActive(currentPath.slice(1))
+
     const observer = new IntersectionObserver(
       (entries) => {
         entries.forEach((entry) => {
@@ -23,7 +26,7 @@ export function SiteHeader() {
       },
       { rootMargin: '-20% 0px -65% 0px', threshold: 0 },
     )
-    links.forEach(([id]) => {
+    links.forEach(([, id]) => {
       const section = document.getElementById(id)
       if (section) observer.observe(section)
     })
@@ -60,9 +63,9 @@ export function SiteHeader() {
           />
         </a>
         <nav className="desktop-nav" aria-label="Main navigation">
-          {links.map(([id, title]) => (
+          {links.map(([href, id, title]) => (
             <a
-              href={`/#${id}`}
+              href={href}
               key={id}
               className={active === id ? 'nav-link is-active' : 'nav-link'}
               aria-current={active === id ? 'location' : undefined}
@@ -71,7 +74,7 @@ export function SiteHeader() {
             </a>
           ))}
         </nav>
-        <a href="/#contact" className="button button-outline header-cta">
+        <a href="/contact" className="button button-outline header-cta">
           Let’s Talk <ArrowUpRight size={15} aria-hidden="true" />
         </a>
         <button
@@ -92,8 +95,8 @@ export function SiteHeader() {
           className="mobile-nav"
           aria-label="Mobile navigation"
         >
-          {links.map(([id, title], index) => (
-            <a href={`/#${id}`} key={id} onClick={() => setOpen(false)}>
+          {links.map(([href, id, title], index) => (
+            <a href={href} key={id} onClick={() => setOpen(false)}>
               <span>0{index + 1}</span>
               {title}
               <ArrowUpRight size={17} aria-hidden="true" />

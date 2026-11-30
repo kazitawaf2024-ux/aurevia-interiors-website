@@ -6,14 +6,24 @@ export const site = {
   summary: 'Thoughtful interiors. Timeless details. Spaces that feel like you.',
 }
 
-export function pageMeta(title: string, description: string) {
+const siteUrl = 'https://aureviainteriorsbd.com'
+
+export function pageMeta(
+  title: string,
+  description: string,
+  path = '/',
+) {
   const fullTitle = `${title} | ${site.name}`
+  const canonical = `${siteUrl}${path}`
+
   return {
+    links: [{ rel: 'canonical', href: canonical }],
     meta: [
       { title: fullTitle },
       { name: 'description', content: description },
       { property: 'og:title', content: fullTitle },
       { property: 'og:description', content: description },
+      { property: 'og:url', content: canonical },
     ],
   }
 }

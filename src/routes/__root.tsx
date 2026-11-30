@@ -58,11 +58,7 @@ export const Route = createRootRoute({
   notFoundComponent: NotFoundPage,
   head: () => ({
     links: [
-      {
-        rel: 'canonical',
-        href: `${siteUrl}/`,
-      },
-      { rel: 'icon', type: 'image/png', href: '/img/aurevia-logo.png' },
+{ rel: 'icon', type: 'image/png', href: '/img/aurevia-logo.png' },
       { rel: 'preconnect', href: 'https://fonts.googleapis.com' },
       {
         rel: 'preconnect',
