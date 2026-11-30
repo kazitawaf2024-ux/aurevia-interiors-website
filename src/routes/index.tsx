@@ -72,6 +72,9 @@ function PortfolioHome() {
             <br />
             <em>Imagination.</em>
           </h1>
+          <p className="hero-seo-line">
+            Residential &amp; Commercial Interior Design in Dhaka, Bangladesh
+          </p>
           <p className="hero-description">
             Thoughtful interiors. Timeless details.
             <br />

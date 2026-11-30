@@ -116,10 +116,14 @@ export const portfolio: PortfolioImage[] = [
 ]
 
 export function imageUrl(path: string, width: number) {
+  if (import.meta.env.DEV) return path
+
   return `/.netlify/images?url=${encodeURIComponent(path)}&w=${width}&fm=webp&q=82`
 }
 
 export function imageSet(path: string) {
+  if (import.meta.env.DEV) return ''
+
   return [480, 800, 1200, 1800, 2200]
     .map((width) => `${imageUrl(path, width)} ${width}w`)
     .join(', ')
