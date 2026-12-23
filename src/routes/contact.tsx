@@ -1,7 +1,24 @@
 import { createFileRoute } from '@tanstack/react-router'
-import { ArrowUpRight, MapPin, Mail, Phone, MessageCircle } from 'lucide-react'
+import {
+  ArrowUpRight,
+  Facebook,
+  Instagram,
+  MapPin,
+  Mail,
+  Music2,
+  Phone,
+  MessageCircle,
+  Youtube,
+} from 'lucide-react'
 import { ContactForm } from '../components/ContactForm'
-import { pageMeta } from '../lib/site'
+import { pageMeta, socialLinks } from '../lib/site'
+
+const socialIcons = {
+  Facebook,
+  Instagram,
+  YouTube: Youtube,
+  TikTok: Music2,
+}
 
 export const Route = createFileRoute('/contact')({
   component: ContactPage,
@@ -40,6 +57,21 @@ function ContactPage() {
             <div className="contact-detail">
               <Mail size={18} />
               <div><p className="contact-label">WRITE TO US</p><a href="mailto:Aureviainterior@gmail.com">Aureviainterior@gmail.com</a></div>
+            </div>
+          </div>
+          <div className="contact-socials">
+            <p className="contact-label">FOLLOW AUREVIA INTERIORS</p>
+            <div className="contact-social-links">
+              {socialLinks.map(({ name, href }) => {
+                const Icon = socialIcons[name]
+                return (
+                  <a key={name} href={href} target="_blank" rel="noopener noreferrer">
+                    <Icon size={17} aria-hidden="true" />
+                    <span>{name}</span>
+                    <ArrowUpRight size={12} aria-hidden="true" />
+                  </a>
+                )
+              })}
             </div>
           </div>
         </div>
