@@ -1,5 +1,21 @@
 import { useEffect, useState } from 'react'
-import { ArrowUpRight, Menu, X } from 'lucide-react'
+import {
+  ArrowUpRight,
+  Facebook,
+  Instagram,
+  Menu,
+  Music2,
+  X,
+  Youtube,
+} from 'lucide-react'
+import { socialLinks } from '../lib/site'
+
+const socialIcons = {
+  Facebook,
+  Instagram,
+  YouTube: Youtube,
+  TikTok: Music2,
+}
 
 const links = [
   ['/#home', 'home', 'Home'],
@@ -74,6 +90,23 @@ export function SiteHeader() {
             </a>
           ))}
         </nav>
+        <div className="header-socials" aria-label="Social media">
+          {socialLinks.map(({ name, href }) => {
+            const Icon = socialIcons[name]
+            return (
+              <a
+                key={name}
+                href={href}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label={`AUREVIA INTERIORS on ${name}`}
+                title={name}
+              >
+                <Icon size={15} aria-hidden="true" />
+              </a>
+            )
+          })}
+        </div>
         <a href="/contact" className="button button-outline header-cta">
           Let’s Talk <ArrowUpRight size={15} aria-hidden="true" />
         </a>
@@ -102,6 +135,14 @@ export function SiteHeader() {
               <ArrowUpRight size={17} aria-hidden="true" />
             </a>
           ))}
+          <div className="mobile-socials" aria-label="Social media">
+            {socialLinks.map(({ name, href }) => (
+              <a key={name} href={href} target="_blank" rel="noopener noreferrer">
+                {name}
+                <ArrowUpRight size={13} aria-hidden="true" />
+              </a>
+            ))}
+          </div>
           <a className="mobile-phone" href="tel:+8801986894752">
             Call 01986894752
           </a>
