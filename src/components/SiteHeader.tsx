@@ -1,19 +1,19 @@
 import { useEffect, useState } from 'react'
 import {
   ArrowUpRight,
-  Facebook,
-  Instagram,
+  Camera,
+  Globe,
   Menu,
   Music2,
+  Play,
   X,
-  Youtube,
 } from 'lucide-react'
 import { socialLinks } from '../lib/site'
 
 const socialIcons = {
-  Facebook,
-  Instagram,
-  YouTube: Youtube,
+  Facebook: Globe,
+  Instagram: Camera,
+  YouTube: Play,
   TikTok: Music2,
 }
 
