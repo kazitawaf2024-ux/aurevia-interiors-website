@@ -3,10 +3,8 @@ import {
   ArrowUpRight,
   MapPin,
   Mail,
-  Music2,
   Phone,
   MessageCircle,
-  Play,
 } from 'lucide-react'
 import { ContactForm } from '../components/ContactForm'
 import { pageMeta, socialLinks } from '../lib/site'

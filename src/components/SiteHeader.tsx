@@ -81,21 +81,18 @@ export function SiteHeader() {
           ))}
         </nav>
         <div className="header-socials" aria-label="Social media">
-          {socialLinks.map(({ name, href }) => {
-            const Icon = socialIcons[name]
-            return (
-              <a
-                key={name}
-                href={href}
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label={`AUREVIA INTERIORS on ${name}`}
-                title={name}
-              >
-                <SocialIcon name={name} width={15} height={15} />
-              </a>
-            )
-          })}
+          {socialLinks.map(({ name, href }) => (
+            <a
+              key={name}
+              href={href}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label={`AUREVIA INTERIORS on ${name}`}
+              title={name}
+            >
+              <SocialIcon name={name} width={15} height={15} />
+            </a>
+          ))}
         </div>
         <a href="/contact" className="button button-outline header-cta">
           Let’s Talk <ArrowUpRight size={15} aria-hidden="true" />
