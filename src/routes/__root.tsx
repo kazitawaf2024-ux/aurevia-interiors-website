@@ -2,7 +2,7 @@ import { HeadContent, Scripts, createRootRoute } from '@tanstack/react-router'
 import { SiteHeader } from '../components/SiteHeader'
 import { SiteFooter } from '../components/SiteFooter'
 import { NotFoundPage } from '../components/NotFoundPage'
-import { site } from '../lib/site'
+import { site, socialLinks } from '../lib/site'
 
 import '../styles.css'
 
@@ -39,6 +39,7 @@ const structuredData = {
       name: 'Bangladesh',
     },
   ],
+  sameAs: socialLinks.map(({ href }) => href),
   knowsAbout: [
     'Residential Interior Design',
     'Living Room Interior Design',
