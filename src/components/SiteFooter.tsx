@@ -1,5 +1,6 @@
 import { ArrowUp, ArrowUpRight } from 'lucide-react'
 import { socialLinks } from '../lib/site'
+import { SocialIcon } from './SocialIcon'
 
 export function SiteFooter() {
   return (
@@ -39,7 +40,8 @@ export function SiteFooter() {
           <div className="footer-social-links" aria-label="Follow AUREVIA INTERIORS">
             {socialLinks.map(({ name, href }) => (
               <a key={name} href={href} target="_blank" rel="noopener noreferrer">
-                {name}
+                <SocialIcon name={name} width={15} height={15} />
+                <span>{name}</span>
                 <ArrowUpRight size={12} aria-hidden="true" />
               </a>
             ))}
