@@ -286,6 +286,75 @@ h2 em {
 .nav-link.is-active::after {
   transform: scaleX(1);
 }
+.header-socials {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-left: auto;
+}
+.header-socials a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 27px;
+  height: 30px;
+  color: #c7c7c0;
+  transition: color 0.2s;
+}
+.header-socials a:hover,
+.footer-social-links a:hover {
+  color: var(--gold-light);
+}
+.footer-social-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 16px;
+  margin-top: 19px;
+}
+.footer-social-links a {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  color: #b8b8aa;
+  font-size: 9px;
+}
+.contact-socials {
+  margin-top: 31px;
+}
+.contact-social-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 11px;
+}
+.contact-social-links a {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 12px;
+  border: 1px solid #d5cbb8;
+  color: #575a4d;
+  font-size: 10px;
+  transition: color 0.2s, border-color 0.2s;
+}
+.contact-social-links a:hover {
+  color: var(--gold-dark);
+  border-color: var(--gold-dark);
+}
+.mobile-socials {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px 18px;
+  padding: 18px 5px;
+  border-bottom: 1px solid var(--line);
+}
+.mobile-socials a {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  color: var(--gold-light);
+  font-size: 10px;
+}
 .header-cta {
   min-height: 42px;
   padding: 10px 18px;
@@ -1363,6 +1432,8 @@ h1 em {
   }
 }
 @media (max-width: 1000px) {
+  .header-socials { gap: 5px; }
+  .header-socials a { width: 23px; }
   .desktop-nav {
     gap: 17px;
     margin-right: 0;
@@ -1526,6 +1597,9 @@ h1 em {
     max-height: 86px;
   }
   .desktop-nav {
+    display: none;
+  }
+  .header-socials {
     display: none;
   }
   .header-cta {
@@ -1967,11 +2041,6 @@ h1 em {
     margin-top: 5px;
     gap: 10px;
   }
-  .footer-connect > .social-names {
-    grid-column: 2;
-    grid-row: 2 / 4;
-    margin-top: 5px;
-  }
   .footer-bottom {
     padding-block: 20px 29px;
     flex-wrap: wrap;
@@ -2184,11 +2253,6 @@ h1 em {
   .footer-connect {
     grid-template-columns: 1fr;
     gap: 2px;
-  }
-  .footer-connect > .social-names {
-    grid-column: 1;
-    grid-row: auto;
-    margin-top: 17px;
   }
   .footer-connect > a {
     font-size: 11px;
