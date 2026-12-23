@@ -1,4 +1,5 @@
 import { ArrowUp, ArrowUpRight } from 'lucide-react'
+import { socialLinks } from '../lib/site'
 
 export function SiteFooter() {
   return (
@@ -35,11 +36,14 @@ export function SiteFooter() {
           >
             Connect on WhatsApp <ArrowUpRight size={14} aria-hidden="true" />
           </a>
-          <p className="social-names">
-            Facebook & Instagram
-            <br />
-            <span>AUREVIA INTERIORS</span>
-          </p>
+          <div className="footer-social-links" aria-label="Follow AUREVIA INTERIORS">
+            {socialLinks.map(({ name, href }) => (
+              <a key={name} href={href} target="_blank" rel="noopener noreferrer">
+                {name}
+                <ArrowUpRight size={12} aria-hidden="true" />
+              </a>
+            ))}
+          </div>
         </div>
       </div>
       <div className="container footer-bottom">
