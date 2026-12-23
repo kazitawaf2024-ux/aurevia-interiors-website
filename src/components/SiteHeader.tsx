@@ -1,21 +1,11 @@
 import { useEffect, useState } from 'react'
 import {
   ArrowUpRight,
-  Camera,
-  Globe,
   Menu,
-  Music2,
-  Play,
   X,
 } from 'lucide-react'
 import { socialLinks } from '../lib/site'
-
-const socialIcons = {
-  Facebook: Globe,
-  Instagram: Camera,
-  YouTube: Play,
-  TikTok: Music2,
-}
+import { SocialIcon } from './SocialIcon'
 
 const links = [
   ['/#home', 'home', 'Home'],
@@ -102,7 +92,7 @@ export function SiteHeader() {
                 aria-label={`AUREVIA INTERIORS on ${name}`}
                 title={name}
               >
-                <Icon size={15} aria-hidden="true" />
+                <SocialIcon name={name} width={15} height={15} />
               </a>
             )
           })}
