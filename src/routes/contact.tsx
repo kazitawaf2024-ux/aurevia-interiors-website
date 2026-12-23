@@ -1,22 +1,22 @@
 import { createFileRoute } from '@tanstack/react-router'
 import {
   ArrowUpRight,
-  Facebook,
-  Instagram,
+  Camera,
+  Globe,
   MapPin,
   Mail,
   Music2,
   Phone,
   MessageCircle,
-  Youtube,
+  Play,
 } from 'lucide-react'
 import { ContactForm } from '../components/ContactForm'
 import { pageMeta, socialLinks } from '../lib/site'
 
 const socialIcons = {
-  Facebook,
-  Instagram,
-  YouTube: Youtube,
+  Facebook: Globe,
+  Instagram: Camera,
+  YouTube: Play,
   TikTok: Music2,
 }
 
