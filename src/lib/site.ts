@@ -6,6 +6,25 @@ export const site = {
   summary: 'Thoughtful interiors. Timeless details. Spaces that feel like you.',
 }
 
+export const socialLinks = [
+  {
+    name: 'Facebook',
+    href: 'https://www.facebook.com/share/1CN33HBp7M/',
+  },
+  {
+    name: 'Instagram',
+    href: 'https://www.instagram.com/aureviainteriors2026?lqvp=MWU4MHQwZXM4b3Z3eA==',
+  },
+  {
+    name: 'YouTube',
+    href: 'https://youtube.com/@aureviainteriors?si=5WP6zbrKjutPL9fR',
+  },
+  {
+    name: 'TikTok',
+    href: 'https://www.tiktok.com/@aurevia.interiors6?_r=1&_t=ZS-9CTMtSzlhie',
+  },
+] as const
+
 const siteUrl = 'https://aureviainteriorsbd.com'
 
 export function pageMeta(
