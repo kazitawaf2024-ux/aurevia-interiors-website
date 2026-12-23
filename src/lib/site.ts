@@ -26,6 +26,7 @@ export const socialLinks = [
 ] as const
 
 const siteUrl = 'https://aureviainteriorsbd.com'
+const socialPreviewImage = `${siteUrl}/img/aurevia-logo.png`
 
 export function pageMeta(
   title: string,
@@ -43,6 +44,14 @@ export function pageMeta(
       { property: 'og:title', content: fullTitle },
       { property: 'og:description', content: description },
       { property: 'og:url', content: canonical },
+      { property: 'og:type', content: 'website' },
+      { property: 'og:image', content: socialPreviewImage },
+      { property: 'og:image:alt', content: `${site.name} — Design Beyond Imagination` },
+      { name: 'twitter:card', content: 'summary_large_image' },
+      { name: 'twitter:title', content: fullTitle },
+      { name: 'twitter:description', content: description },
+      { name: 'twitter:image', content: socialPreviewImage },
+      { name: 'twitter:image:alt', content: `${site.name} — Design Beyond Imagination` },
     ],
   }
 }
